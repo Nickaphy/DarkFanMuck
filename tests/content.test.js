@@ -19,3 +19,7 @@ test('every weapon has a distinct finite model and bounded combat profile',()=>{
  const signatures=new Set();
  for(const [key,item] of Object.entries(gear).filter(([,v])=>v.damage)){const t=traits[key];assert.ok(t.time>=.4&&t.time<=.7&&t.proc>=0&&t.proc<=.35&&t.bonus<=.35);const model=new T.Group();weaponModel(model,key,api);assert.ok(model.children.length>5);const bounds=new T.Box3().setFromObject(model);assert.ok(bounds.max.y>0.8);assert.ok(Number.isFinite(bounds.max.x));const signature=JSON.stringify(model.children.map(o=>[o.geometry.attributes.position.count,o.position.toArray(),o.scale.toArray()]));assert.ok(!signatures.has(signature),key);signatures.add(signature)}
 });
+import {GRAPHICS,graphicsPreset,readGraphics,saveGraphics,renderPixelRatio} from '../src/graphics.js';
+test('graphics presets progressively reduce rendering demand and persist locally',()=>{
+ const values=Object.values(GRAPHICS);for(let i=1;i<values.length;i++){assert.ok(values[i].resolution<values[i-1].resolution);assert.ok(values[i].far<values[i-1].far);assert.ok(values[i].lights<values[i-1].lights);assert.ok(values[i].particles<values[i-1].particles)}assert.equal(GRAPHICS.potato.shadows,false);assert.equal(GRAPHICS.potato.fps,30);assert.equal(renderPixelRatio(GRAPHICS.potato,2),.6);assert.equal(graphicsPreset('__proto__'),'high');const valuesMap=new Map(),storage={getItem:k=>valuesMap.get(k),setItem:(k,v)=>valuesMap.set(k,v)};saveGraphics(storage,'low');assert.equal(readGraphics(storage),'low');assert.equal(readGraphics(null),'high')
+});

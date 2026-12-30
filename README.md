@@ -52,3 +52,7 @@ Test the lobby handshake with `node --test tests/lobby.test.js`.
 - Eleven custom weapon silhouettes, each with its own attack timing, stamina cost and audio. Special strikes have explicit chances, damage bonuses and, for some weapons, slowing effects. Elemental impacts are visible to both players in the same area.
 - Dropped weapons have miniature versions of their actual models, and the satchel and loot guide show weapon traits.
 - Villagers, guards, merchants and witches have humanoid models, distinct attire, faces and articulated limbs. More timber details, stalls, village props, mist and a night sky add atmosphere.
+
+## Version 0.8
+- Graphics settings on title and pause screens: High, Balanced, Low and Performance. The latter runs at 60% maximum render scale, with no shadows and a 30 FPS render cap; lights, view distance and decorative effects are reduced. Settings are local and saved automatically; gameplay, collisions, loot and the network are unchanged.
+- Static scenery is spatially batched for frustum culling. Ally models now carry the actual equipped weapon in an articulated wrist and animate attacks from replicated swing state. The lobby test exchanges all eleven weapons in both directions and checks the receiving model's grip and camera projection.
