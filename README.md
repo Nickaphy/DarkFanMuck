@@ -39,3 +39,10 @@ Test the lobby handshake with `node --test tests/lobby.test.js`.
 - Power-up chests near landmarks cost 100 coins initially, rising by 35 per purchase. Each rolls a tiny personal bonus (movement, damage, stamina recovery or defense); each stat has a 10% cap.
 - A roaming night hunter can spawn on every second night at a distance from an outdoor player. Four possible hunters have unique loot tables and proximity sounds; they leave at dawn or when slain.
 - Rare and epic drops give a dedicated personal notification when rolled and collected.
+
+## Version 0.6
+
+- Crypts have a lit stone surface exit with a sign and a distinct interaction prompt.
+- Visual ambient life includes villagers, rabbits, birds, swaying vegetation, smoke, fireflies and cave dust. These are decorative and do not affect co-op state.
+- Local sound effects include wind, footsteps, cave drips, birds, fire crackle, and distinct enemy proximity and attack calls.
+- Built-in soundtrack support: add an authorized original or licensed MP3, OGG or WAV as `src/assets/atmosphere.mp3` (or `.ogg` / `.wav`) before building. Vite bundles the asset; entering the world starts a quiet loop for every player, with a pause-menu mute toggle. The track is optional at build time because the generated audio transfer has failed. No file picker is used.
