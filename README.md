@@ -14,12 +14,12 @@ Open the printed local URL. Production: `npm run build` (outputs `dist`). Vercel
 ## Play
 
 - WASD: move; mouse (or arrow keys): look; Shift: sprint; left click: attack
-- E: pick up loot, use a village hearth, search a witch hut, or enter/leave a dungeon
-- 1: healing tonic; 2: ration; Tab: satchel; M: world map; Escape: pause
+- E: pick up loot, use a village hearth, trade at a witch hut, or enter/leave a dungeon
+- 1: healing tonic; 2: ration; Tab: satchel; M: world map; L: exact enemy loot tables; Escape: pause
 - Click a location on the world map to set a waypoint. Villages offer safe recovery.
 - Explore five biomes, progressively more dangerous enemies, and seven dungeons. The Cinder Wastes contain lava, obsidian fortresses and the strongest monsters.
 
-The 768 × 768 terrain and landmark placement are deterministic for the seed shown on the menu and in the URL (`?seed=123`). Use Generate new world for a different map. Death resets the current run but keeps its seed. Dungeon layouts share a core chamber, but have region-specific encounters and lighting. 
+The 768 × 768 terrain and landmark placement are deterministic for the seed shown on the menu and in the URL (`?seed=123`). Use Generate new world for a different map. Death resets the current run but keeps its seed. Dungeons share a multi-chamber cave layout with side alcoves, corridors, a boss sanctum and an underground trader. Enemy sets and materials vary by region. Night lasts from 21:00 to 06:00 and increases enemy speed, damage and aggro radius. Click gear in the satchel to equip it; melee models are visible to your ally. 
 ## Two-player co-op
 
 1. Choose **Host a lobby**, copy the eight-character code, and share it with a friend.
@@ -28,6 +28,6 @@ The 768 × 768 terrain and landmark placement are deterministic for the seed sho
 
 The session runs over PeerJS Cloud signaling and WebRTC data channels. No paid backend or account is required. The host must keep their game open, and restrictive networks may need a TURN relay. This is a cooperative prototype, not an anti-cheat server. The game has eleven enemy types across five biomes.
 
-The Music button accepts a local audio file and loops it while playing; it does not transmit the file to the other player. A built-in soundtrack is pending asset transfer.
+The built-in soundtrack is pending asset transfer. The earlier local file chooser has been removed.
 
 Test the lobby handshake with `node --test tests/lobby.test.js`.
