@@ -1,0 +1,4 @@
+// A brief wind-up, decisive strike, and slower recovery for each weapon class.
+const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+export function swingPhase(progress){if(progress<=0||progress>=1)return 0;if(progress<.23)return -.22*smooth(progress/.23);if(progress<.48)return -.22+1.22*smooth((progress-.23)/.25);return 1-smooth((progress-.48)/.52)}
+export function firstPersonPose(kind,progress,bob=0){const s=swingPhase(progress);if(kind==='axe')return {position:[.72-.16*s,-.62+bob-.04*s,-1.23-.13*s],rotation:[-.16-.95*s,1.30+.24*s,-.20-.38*s],scale:.72};if(kind==='morningstar')return {position:[.72-.12*s,-.62+bob+.07*s,-1.24-.12*s],rotation:[-.20-1.25*s,.35+.12*s,-.25-.18*s],scale:.72};return {position:[.66-.22*s,-.58+bob-.04*s,-1.15-.12*s],rotation:[-.18-.27*s,.20-.28*s,-.24+.92*s],scale:.78}}

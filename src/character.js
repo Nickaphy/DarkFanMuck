@@ -1,3 +1,4 @@
+import {swingPhase} from './weapon-motion.js';
 import * as T from 'three';
 import {weaponModel} from './weapons.js';
 import {gear} from './loot.js';
@@ -10,6 +11,6 @@ const left=new T.Group();g.add(left);left.position.set(.42,1.32,0);part(box,fabr
 let lastArmor,lastWeapon;
 function equip(weapon,armor){if(lastWeapon!==weapon){lastWeapon=weapon;weaponModel(hand,weapon,api);hand.scale.setScalar(.85);hand.rotation.y=gear[weapon].kind==='axe'?Math.PI:0; // centered on the lower wrapped grip, not the blade
 hand.position.set(0,gear[weapon].kind==='sword'?.07:.15,0)}if(lastArmor===armor)return;lastArmor=armor;fabric.color.setHex({coat:0x46534a,hide:0x66573c,mail:0x7d9191,cinderplate:0x502f3b}[armor]??0x46534a);fabric.metalness=armor==='mail'||armor==='cinderplate'?.65:0;trim.color.setHex(armor==='cinderplate'?0xc66d40:0x9fa7a3);helmet.visible=armor==='mail'||armor==='cinderplate'}
-function pose(remaining=0){const swing=Math.sin(Math.PI*T.MathUtils.clamp(remaining,0,1)),kind=gear[lastWeapon]?.kind;arm.rotation.set(-.22-swing*(kind==='morningstar'?1.0:.65),swing*(kind==='axe'?-.35:-.2),-.13+swing*.32);forearm.rotation.x=-.8+swing*.5;wrist.rotation.set(.8+swing*.2,0, .35-swing*(kind==='sword'?.65:.4));}
+function pose(remaining=0){const swing=swingPhase(remaining>0?1-T.MathUtils.clamp(remaining,0,1):0),kind=gear[lastWeapon]?.kind;if(kind==='axe'){arm.rotation.set(-.25-swing*1.05,-.2-swing*.18,-.13+swing*.20);forearm.rotation.x=-.8+swing*.28;wrist.rotation.set(.8+swing*.28,0,.35-swing*.32)}else if(kind==='morningstar'){arm.rotation.set(-.25-swing*1.25,-.1,-.13);forearm.rotation.x=-.8+swing*.45;wrist.rotation.set(.8+swing*.4,0,.35-swing*.16)}else{arm.rotation.set(-.22-swing*.45,-.2-swing*.35,-.13+swing*.36);forearm.rotation.x=-.8+swing*.2;wrist.rotation.set(.8,0,.35-swing*.9)}}
 equip('rusty','coat');pose();return {g,hand,wrist,arm,equip,pose}}
 export function createPreview(canvas,api){const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(1.4);renderer.setSize(230,260,false);renderer.setClearColor(0x1a2420,0);const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,230/260,.1,30);camera.position.set(-3.0,2.1,4.2);camera.lookAt(0,1.0,0);scene.add(new T.HemisphereLight(0xffe6c6,0x4f706b,2.1));const l=new T.DirectionalLight(0xffd0a0,2.2);l.position.set(-2,4,4);scene.add(l);const model=makeCharacter(api);scene.add(model.g);return {render(weapon,armor){model.equip(weapon,armor);model.pose();renderer.render(scene,camera)}}}
