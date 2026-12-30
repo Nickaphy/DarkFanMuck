@@ -31,3 +31,11 @@ The session runs over PeerJS Cloud signaling and WebRTC data channels. No paid b
 The built-in soundtrack is pending asset transfer. The earlier local file chooser has been removed.
 
 Test the lobby handshake with `node --test tests/lobby.test.js`.
+
+## Version 0.5
+
+- Space jumps; Tab opens a character preview, equipped slots and tier-sorted backpack. Click a spare weapon or armor to equip it.
+- Gold waypoint and cyan ally arrows on the edge of the minimap point toward their targets.
+- Power-up chests near landmarks cost 100 coins initially, rising by 35 per purchase. Each rolls a tiny personal bonus (movement, damage, stamina recovery or defense); each stat has a 10% cap.
+- A roaming night hunter can spawn on every second night at a distance from an outdoor player. Four possible hunters have unique loot tables and proximity sounds; they leave at dawn or when slain.
+- Rare and epic drops give a dedicated personal notification when rolled and collected.

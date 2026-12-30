@@ -1,0 +1,6 @@
+export const UPGRADES=[{key:'speed',name:'Fleetfoot',label:'Movement speed',gain:.005},{key:'damage',name:'Iron Will',label:'Melee damage',gain:.01},{key:'recovery',name:'Second Wind',label:'Stamina recovery',gain:.01},{key:'guard',name:'Stone Skin',label:'Damage reduction',gain:.005}];
+export const chestPrice=count=>100+count*35;
+export const upgradeTotal=(p,key)=>Math.min(.10,(p.upgrades[key]||0)*(UPGRADES.find(x=>x.key===key)?.gain||0));
+export function chestRoll(player,random=Math.random){const available=UPGRADES.filter(u=>upgradeTotal(player,u.key)<.10-1e-8),price=chestPrice(player.chests);if(!available.length||player.coins<price)return null;const item=available[Math.min(available.length-1,Math.floor(random()*available.length))];player.coins-=price;player.chests++;player.upgrades[item.key]=(player.upgrades[item.key]||0)+1;return item}
+export function huntNight(elapsed){const absolute=18*60+Math.floor(elapsed*5),day=Math.floor((absolute-21*60)/1440),minute=(absolute-21*60+1440)%1440;return day>=1&&day%2===1&&minute<9*60?day:null}
+export function sortGear(items,gear){const rank={common:0,rare:1,epic:2};return [...items].sort((a,b)=>rank[gear[b].rarity]-rank[gear[a].rarity]||(gear[b].damage??gear[b].defense)-(gear[a].damage??gear[a].defense)||gear[a].name.localeCompare(gear[b].name))}
