@@ -46,3 +46,9 @@ Test the lobby handshake with `node --test tests/lobby.test.js`.
 - Visual ambient life includes villagers, rabbits, birds, swaying vegetation, smoke, fireflies and cave dust. These are decorative and do not affect co-op state.
 - Local sound effects include wind, footsteps, cave drips, birds, fire crackle, and distinct enemy proximity and attack calls.
 - Built-in soundtrack support: add an authorized original or licensed MP3, OGG or WAV as `src/assets/atmosphere.mp3` (or `.ogg` / `.wav`) before building. Vite bundles the asset; entering the world starts a quiet loop for every player, with a pause-menu mute toggle. The track is optional at build time because the generated audio transfer has failed. No file picker is used.
+
+## Version 0.7
+
+- Eleven custom weapon silhouettes, each with its own attack timing, stamina cost and audio. Special strikes have explicit chances, damage bonuses and, for some weapons, slowing effects. Elemental impacts are visible to both players in the same area.
+- Dropped weapons have miniature versions of their actual models, and the satchel and loot guide show weapon traits.
+- Villagers, guards, merchants and witches have humanoid models, distinct attire, faces and articulated limbs. More timber details, stalls, village props, mist and a night sky add atmosphere.

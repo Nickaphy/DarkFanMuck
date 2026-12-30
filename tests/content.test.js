@@ -11,3 +11,11 @@ import {chestRoll,chestPrice,upgradeTotal,huntNight,sortGear} from '../src/progr
 test('power-up chest is paid, personal, escalating and capped',()=>{const p={coins:99,chests:0,upgrades:{}};assert.equal(chestRoll(p),null);p.coins=100;assert.equal(chestRoll(p,()=>0).key,'speed');assert.equal(p.coins,0);assert.equal(chestPrice(p.chests),135);assert.equal(upgradeTotal(p,'speed'),.005);p.coins=1000000;for(let i=0;i<200;i++)chestRoll(p,()=>0);for(const k of ['speed','damage','recovery','guard'])assert.equal(upgradeTotal(p,k),.1);assert.equal(chestRoll(p),null)});
 test('hunts trigger every second night, never during the day',()=>{assert.equal(huntNight(36),null);assert.equal(huntNight(324),1);assert.equal(huntNight(430),1);assert.equal(huntNight(432),null);assert.equal(huntNight(612),null);assert.equal(huntNight(900),3)});
 test('spare gear sorts by rarity then damage',()=>{assert.deepEqual(sortGear(['rusty','moon','ash','ember','cleaver'],gear),['ash','ember','moon','cleaver','rusty'])});
+import * as T from 'three';
+import {traits} from '../src/weapon-traits.js';
+import {weaponModel} from '../src/weapons.js';
+test('every weapon has a distinct finite model and bounded combat profile',()=>{
+ const api={mat:(color,extra)=>new T.MeshStandardMaterial({color,...extra}),mesh:(p,g,m,x,y,z,a=1,b=a,c=a)=>{const o=new T.Mesh(g,m);p.add(o);o.position.set(x,y,z);o.scale.set(a,b,c);return o},box:new T.BoxGeometry(),cone:new T.ConeGeometry(.5,1,6),cylinder:new T.CylinderGeometry(.5,.5,1,6),stone:new T.IcosahedronGeometry(.5),wood:new T.MeshStandardMaterial()};
+ const signatures=new Set();
+ for(const [key,item] of Object.entries(gear).filter(([,v])=>v.damage)){const t=traits[key];assert.ok(t.time>=.4&&t.time<=.7&&t.proc>=0&&t.proc<=.35&&t.bonus<=.35);const model=new T.Group();weaponModel(model,key,api);assert.ok(model.children.length>5);const bounds=new T.Box3().setFromObject(model);assert.ok(bounds.max.y>0.8);assert.ok(Number.isFinite(bounds.max.x));const signature=JSON.stringify(model.children.map(o=>[o.geometry.attributes.position.count,o.position.toArray(),o.scale.toArray()]));assert.ok(!signatures.has(signature),key);signatures.add(signature)}
+});
