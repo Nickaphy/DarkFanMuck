@@ -19,4 +19,15 @@ Open the printed local URL. Production: `npm run build` (outputs `dist`). Vercel
 - Click a location on the world map to set a waypoint. Villages offer safe recovery.
 - Explore five biomes, progressively more dangerous enemies, and seven dungeons. The Cinder Wastes contain lava, obsidian fortresses and the strongest monsters.
 
-The 768 × 768 terrain and landmark placement are deterministic for the seed shown on the menu and in the URL (`?seed=123`). Use Generate new world for a different map. Death resets the current run but keeps its seed. Dungeon layouts share a core chamber, but have region-specific encounters and lighting. Multiplayer is a separate milestone; no accounts or network state yet.
+The 768 × 768 terrain and landmark placement are deterministic for the seed shown on the menu and in the URL (`?seed=123`). Use Generate new world for a different map. Death resets the current run but keeps its seed. Dungeon layouts share a core chamber, but have region-specific encounters and lighting. 
+## Two-player co-op
+
+1. Choose **Host a lobby**, copy the eight-character code, and share it with a friend.
+2. Your friend enters the code in the Join field. Both can then enter the same world.
+3. You can explore together or enter different dungeons. The host owns enemies, personal loot rolls and boss state. Each player has their own equipment, health, inventory and dropped loot. Players who damage an enemy receive independent rolls when it dies; players who did not participate receive nothing. Maps and pause menus do not pause the other player. Death returns you to the start of the same lobby.
+
+The session runs over PeerJS Cloud signaling and WebRTC data channels. No paid backend or account is required. The host must keep their game open, and restrictive networks may need a TURN relay. This is a cooperative prototype, not an anti-cheat server. The game has eleven enemy types across five biomes.
+
+The Music button accepts a local audio file and loops it while playing; it does not transmit the file to the other player. A built-in soundtrack is pending asset transfer.
+
+Test the lobby handshake with `node --test tests/lobby.test.js`.
